@@ -21,15 +21,17 @@ createStore
 Future direction:
 
 ```text
-React Hook
-↓
-Selector Subscription
-↓
-Store
+WebSocket
 ↓
 Event Processing
 ↓
-WebSocket
+Store
+↓
+Selector Subscription
+↓
+React Hook
+↓
+UI
 ```
 
 ---
@@ -40,6 +42,26 @@ WebSocket
 * [ ] 50,000 events/sec
 * [ ] 100,000 events/sec
 * [ ] 60 FPS under sustained load
+
+---
+
+## Milestone Status
+
+```text
+✅ M1 - External Store Core
+
+⏳ M2 - Selector Subscriptions
+  - Design Complete
+  - Implementation Pending
+
+⬜ M3 - Benchmark Harness
+
+⬜ M4 - React Adapter
+
+⬜ M5 - Event Batching
+
+⬜ M6 - Worker Support
+```
 
 ---
 
@@ -120,6 +142,14 @@ Goals:
 * Selector notification isolation checks
 * FPS metrics
 * Memory metrics
+
+Benchmark success criteria:
+
+* 1,000 subscribers
+* 10,000 subscribers
+* 100,000 updates
+* notification counts
+* update latency
 
 ---
 
@@ -209,6 +239,10 @@ Performance improvements should exist independently of React.
 
 ## Current Next Step
 
-Implement selector subscriptions and corresponding tests.
+Implement selector subscriptions.
 
-Do not start React integration until selector subscriptions are complete and benchmarked.
+Completion requirements:
+
+* all selector tests passing
+* benchmark proving unaffected subscribers are not notified
+* no React dependency

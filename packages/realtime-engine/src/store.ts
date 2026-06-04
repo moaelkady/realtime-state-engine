@@ -2,14 +2,11 @@ type StoreListener = () => void;
 
 type Unsubscribe = () => void;
 
-export type EqualityFn<TSelected> = (
-  a: TSelected,
-  b: TSelected,
-) => boolean;
+export type EqualityFn<TSelected> = (a: TSelected, b: TSelected) => boolean;
 
-type Selector<TState, TSelected> = (state: TState) => TSelected;
+export type Selector<TState, TSelected> = (state: TState) => TSelected;
 
-type SelectorListener<TSelected> = (
+export type SelectorListener<TSelected> = (
   selected: TSelected,
   previousSelected: TSelected,
 ) => void;
@@ -62,7 +59,9 @@ export function createStore<TState>(initialState: TState): Store<TState> {
       for (const subscription of currentSelectorSubscriptions) {
         const nextSelected = subscription.selector(state);
 
-        if (subscription.equalityFn(subscription.currentSelected, nextSelected)) {
+        if (
+          subscription.equalityFn(subscription.currentSelected, nextSelected)
+        ) {
           continue;
         }
 
@@ -91,8 +90,7 @@ export function createStore<TState>(initialState: TState): Store<TState> {
         listener: (selected, previousSelected) => {
           listener(selected as TSelected, previousSelected as TSelected);
         },
-        equalityFn: (a, b) =>
-          equalityFn(a as TSelected, b as TSelected),
+        equalityFn: (a, b) => equalityFn(a as TSelected, b as TSelected),
         currentSelected: selector(state),
       };
 

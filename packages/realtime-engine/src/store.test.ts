@@ -225,6 +225,9 @@ describe("createStore", () => {
       equalityFn: (a, b) => Math.abs(a - b) < 5,
     });
     store.setState({ price: 103 });
+
+    expect(listener).not.toHaveBeenCalled();
+
     store.setState({ price: 106 });
 
     expect(listener).toHaveBeenCalledTimes(1);
